@@ -274,6 +274,11 @@
     font-size: 0.85rem; color: var(--terre);
     cursor: pointer; font-weight: 400; line-height: 1.3;
   }
+  .cuisine-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1.2rem;
+  }
 
   /* ── BUTTONS ── */
   .submit-btn {
@@ -525,7 +530,7 @@
         </div>
         <div class="field">
           <label for="d-email">Email</label>
-          <input type="email" id="d-email" name="email" placeholder="marie@email.com" required>
+          <input type="email" id="d-email" name="email" placeholder="votre email" required>
         </div>
       </div>
 
@@ -533,7 +538,7 @@
         <label for="d-ville">Votre ville</label>
         <select id="d-ville" name="ville" required>
           <option value="" disabled selected>Choisissez votre ville</option>
-          <option value="paris">Paris / Île-de-France</option>
+          <option value="paris">Paris</option>
           <option value="strasbourg">Strasbourg</option>
           <option value="autre">Autre ville</option>
         </select>
@@ -555,28 +560,33 @@
         </div>
       </fieldset>
 
-      <div class="field">
-        <label for="d-cuisines">Quelles cuisines vous font envie ?</label>
-        <select id="d-cuisines" name="cuisines">
-          <option value="" disabled selected>Choisissez une cuisine</option>
-          <option value="francaise">Française</option>
-          <option value="mexicaine">Mexicaine</option>
-          <option value="libanaise">Libanaise</option>
-          <option value="vietnamienne">Vietnamienne</option>
-          <option value="marocaine">Marocaine</option>
-          <option value="creole">Créole</option>
-          <option value="autre">Autre</option>
-        </select>
-      </div>
+      <fieldset class="checkbox-group">
+        <legend>Quelles cuisines vous font envie ? (plusieurs choix possibles)</legend>
+        <div class="cuisine-grid">
+          <div class="checkbox-option"><input type="checkbox" id="d-francaise" name="cuisines" value="francaise"><label for="d-francaise">Française</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="d-mexicaine" name="cuisines" value="mexicaine"><label for="d-mexicaine">Mexicaine</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="d-vietnamienne" name="cuisines" value="vietnamienne"><label for="d-vietnamienne">Vietnamienne</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="d-libanaise" name="cuisines" value="libanaise"><label for="d-libanaise">Libanaise</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="d-marocaine" name="cuisines" value="marocaine"><label for="d-marocaine">Marocaine</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="d-creole" name="cuisines" value="creole"><label for="d-creole">Créole</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="d-indienne" name="cuisines" value="indienne"><label for="d-indienne">Indienne</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="d-italienne" name="cuisines" value="italienne"><label for="d-italienne">Italienne</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="d-japonaise" name="cuisines" value="japonaise"><label for="d-japonaise">Japonaise</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="d-africaine" name="cuisines" value="africaine"><label for="d-africaine">Africaine</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="d-thai" name="cuisines" value="thai"><label for="d-thai">Thaïlandaise</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="d-autre-c" name="cuisines" value="autre" onchange="document.getElementById('d-autre-cuisine').style.display=this.checked?'block':'none'"><label for="d-autre-c">Autre</label></div>
+        </div>
+        <input type="text" id="d-autre-cuisine" name="cuisines_autre" placeholder="Précisez..." style="display:none;margin-top:0.5rem;width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:10px;font-family:var(--sans);font-size:0.85rem;color:var(--terre);background:var(--creme);outline:none">
+      </fieldset>
 
       <div class="field">
         <label for="d-budget">Budget idéal pour un dîner chez l'habitant ?</label>
         <select id="d-budget" name="budget">
           <option value="" disabled selected>Sélectionnez</option>
-          <option value="petit">Petit budget</option>
-          <option value="moyen">Budget moyen</option>
-          <option value="genereux">Budget généreux</option>
-          <option value="peu-importe">Peu importe, si c'est bon</option>
+          <option value="10-20">10–20 €</option>
+          <option value="20-35">20–35 €</option>
+          <option value="35-50">35–50 €</option>
+          <option value="50+">50 €+ si ça vaut le coup</option>
         </select>
       </div>
 
@@ -586,8 +596,8 @@
 
     <div class="success success-diner" id="success-diner">
       <div class="success-icon">🍽️</div>
-      <h3>Bienvenue !</h3>
-      <p>On vous préviendra dès que Tablée arrive dans votre ville. En attendant, suivez-nous pour découvrir nos premiers cuisiniers.</p>
+      <h3>C'est noté !</h3>
+      <p>Vous êtes sur la liste. On vous préviendra dès que Tablée ouvre dans votre ville. En attendant, suivez-nous pour découvrir les coulisses.</p>
       <a href="https://www.instagram.com/tablee.app/" target="_blank" class="success-link">Suivre @tablee.app sur Instagram →</a>
     </div>
   </div>
@@ -604,7 +614,7 @@
         </div>
         <div class="field">
           <label for="c-email">Email</label>
-          <input type="email" id="c-email" name="email" placeholder="gabriel@email.com" required>
+          <input type="email" id="c-email" name="email" placeholder="votre email" required>
         </div>
       </div>
 
@@ -612,25 +622,30 @@
         <label for="c-ville">Votre ville</label>
         <select id="c-ville" name="ville" required>
           <option value="" disabled selected>Choisissez votre ville</option>
-          <option value="paris">Paris / Île-de-France</option>
+          <option value="paris">Paris</option>
           <option value="strasbourg">Strasbourg</option>
           <option value="autre">Autre ville</option>
         </select>
       </div>
 
-      <div class="field">
-        <label for="c-cuisine">Quel type de cuisine préparez-vous ?</label>
-        <select id="c-cuisine" name="cuisine_type" required>
-          <option value="" disabled selected>Choisissez une cuisine</option>
-          <option value="francaise">Française</option>
-          <option value="mexicaine">Mexicaine</option>
-          <option value="libanaise">Libanaise</option>
-          <option value="vietnamienne">Vietnamienne</option>
-          <option value="marocaine">Marocaine</option>
-          <option value="creole">Créole</option>
-          <option value="autre">Autre</option>
-        </select>
-      </div>
+      <fieldset class="checkbox-group">
+        <legend>Quel type de cuisine préparez-vous ? (plusieurs choix possibles)</legend>
+        <div class="cuisine-grid">
+          <div class="checkbox-option"><input type="checkbox" id="c-francaise" name="cuisine_type" value="francaise"><label for="c-francaise">Française</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="c-mexicaine" name="cuisine_type" value="mexicaine"><label for="c-mexicaine">Mexicaine</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="c-vietnamienne" name="cuisine_type" value="vietnamienne"><label for="c-vietnamienne">Vietnamienne</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="c-libanaise" name="cuisine_type" value="libanaise"><label for="c-libanaise">Libanaise</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="c-marocaine" name="cuisine_type" value="marocaine"><label for="c-marocaine">Marocaine</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="c-creole" name="cuisine_type" value="creole"><label for="c-creole">Créole</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="c-indienne" name="cuisine_type" value="indienne"><label for="c-indienne">Indienne</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="c-italienne" name="cuisine_type" value="italienne"><label for="c-italienne">Italienne</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="c-japonaise" name="cuisine_type" value="japonaise"><label for="c-japonaise">Japonaise</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="c-africaine" name="cuisine_type" value="africaine"><label for="c-africaine">Africaine</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="c-thai" name="cuisine_type" value="thai"><label for="c-thai">Thaïlandaise</label></div>
+          <div class="checkbox-option"><input type="checkbox" id="c-autre-c" name="cuisine_type" value="autre" onchange="document.getElementById('c-autre-cuisine').style.display=this.checked?'block':'none'"><label for="c-autre-c">Autre</label></div>
+        </div>
+        <input type="text" id="c-autre-cuisine" name="cuisine_type_autre" placeholder="Précisez..." style="display:none;margin-top:0.5rem;width:100%;padding:0.6rem 0.9rem;border:1.5px solid var(--border);border-radius:10px;font-family:var(--sans);font-size:0.85rem;color:var(--terre);background:var(--creme);outline:none">
+      </fieldset>
 
       <div class="field">
         <label for="c-origine">D'où viennent vos recettes ?</label>
@@ -680,8 +695,8 @@
 
     <div class="success success-cook" id="success-cook">
       <div class="success-icon">👨‍🍳</div>
-      <h3>Merci, futur cuisinier !</h3>
-      <p>On a hâte de découvrir votre cuisine. On vous recontacte très bientôt pour en savoir plus.</p>
+      <h3>C'est noté !</h3>
+      <p>Votre profil est sur la liste. On vous recontacte très bientôt pour en savoir plus sur votre cuisine.</p>
       <a href="https://www.instagram.com/tablee.app/" target="_blank" class="success-link">Suivre @tablee.app sur Instagram →</a>
     </div>
   </div>
@@ -742,7 +757,7 @@
   <p>© 2026 Tablée · La cuisine du monde, chez vos voisins</p>
   <div class="foot-links">
     <a href="https://www.instagram.com/tablee.app/" target="_blank">Instagram</a>
-    <a href="mailto:tablee.app@gmail.com">Contact</a>
+    <a href="#" id="contact-link" onclick="window.location='mai'+'lto:'+'tablee.app'+'@'+'gmail.com';return false">Contact</a>
   </div>
 </footer>
 
@@ -757,22 +772,34 @@
 
   function handleSubmit(e, type) {
     e.preventDefault();
-    const btn = e.target.querySelector('.submit-btn');
+    var btn = e.target.querySelector('.submit-btn');
     btn.textContent = 'Envoi en cours...';
     btn.disabled = true;
 
-    // ── REPLACE WITH YOUR TALLY / FORMSPREE ENDPOINT ──
-    // fetch('https://formspree.io/f/YOUR_ID', {
-    //   method: 'POST',
-    //   body: new FormData(e.target),
-    //   headers: { 'Accept': 'application/json' }
-    // }).then(r => { if (r.ok) showSuccess(type); });
+    var endpoints = {
+      diner: 'https://formspree.io/f/mwvwazgg',
+      cook: 'https://formspree.io/f/mreorvzz'
+    };
 
-    setTimeout(() => showSuccess(type), 800);
+    fetch(endpoints[type], {
+      method: 'POST',
+      body: new FormData(e.target),
+      headers: { 'Accept': 'application/json' }
+    }).then(function(r) {
+      if (r.ok) {
+        showSuccess(type);
+      } else {
+        btn.textContent = 'Erreur, r\u00e9essayez';
+        btn.disabled = false;
+      }
+    }).catch(function() {
+      btn.textContent = 'Erreur, r\u00e9essayez';
+      btn.disabled = false;
+    });
   }
 
   function showSuccess(type) {
-    const card = document.getElementById(`form-${type}`);
+    var card = document.getElementById('form-' + type);
     card.querySelector('form').style.display = 'none';
     card.querySelector('h3').style.display = 'none';
     card.querySelector('.form-intro').style.display = 'none';
